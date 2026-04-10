@@ -1,0 +1,28 @@
+<div class="main-container">
+  <header>
+    <h1>🧬 MUTANT DETECTOR <small>ACME GENETICS</small></h1>
+  </header>
+
+  <main>
+    <section class="input-section">
+      <h3>Secuencia de ADN (Formato JSON)</h3>
+      <textarea 
+        [(ngModel)]="dnaInput" 
+        placeholder='Ej: ["ATGCGA","CAGTGC","TTATGT","AGAAGG","CCCCTA","TCACTG"]'>
+      </textarea>
+      
+      <div class="actions">
+        <button (click)="validar()" class="btn-scan">INICIAR ESCANEO</button>
+      </div>
+    </section>
+
+    <section *ngIf="isMutantResult !== null" class="result-section" [ngClass]="isMutantResult ? 'is-mutant' : 'is-human'">
+      <div class="badge">
+        {{ isMutantResult ? '⚠️ ADVERTENCIA: MUTANTE DETECTADO' : '✅ RESULTADO: HUMANO NORMAL' }}
+      </div>
+      <p class="summary">
+        Se analizaron las bases nitrogenadas A, T, C, G [cite: 21] en una matriz de {{ dnaInputArray.length }}x{{ dnaInputArray.length }}[cite: 20].
+      </p>
+    </section>
+  </main>
+</div>
